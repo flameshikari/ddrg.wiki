@@ -1,6 +1,6 @@
-Required Python version: 3.6+
+## Requirements
 
-I recommend to create a virtual environment and work from there.
+`Python 3.6+` version with package `venv`. If `venv` is missing, try to search for `python-venv` via your system package manager and install it, else [search on Google](https://www.google.com/search?q=python+install+venv) how to install it in your system.
 
 ## Virtual environment
 
@@ -17,4 +17,4 @@ source env/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-If venv is missing, try to search for `python-venv` via your package manager and install it, else [search on Google](https://www.google.com/search?q=python+install+venv).
+
