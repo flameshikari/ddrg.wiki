@@ -1,4 +1,4 @@
-- [🐍 Install](https://github.com/flameshikari/ddrg/wiki/Install)
+- [🐍 Installation](https://github.com/flameshikari/ddrg/wiki/Installation)
 - [🤔 Usage](https://github.com/flameshikari/ddrg/wiki/Usage)
 - [⚙️ Making a scraper](https://github.com/flameshikari/ddrg/wiki/Making-a-scraper)
 - [📦 Miscellaneous](https://github.com/flameshikari/ddrg/wiki/Miscellaneous)
