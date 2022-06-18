@@ -3,4 +3,3 @@
 - [⚙️ Making a scraper](https://github.com/flameshikari/ddrg/wiki/Making-a-scraper)
 - [📦 Miscellaneous](https://github.com/flameshikari/ddrg/wiki/Miscellaneous)
 - [🤝 Credits](https://github.com/flameshikari/ddrg/wiki/Credits)
-- [⚖️ License](https://github.com/flameshikari/ddrg/wiki/License)
