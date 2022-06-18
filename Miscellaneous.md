@@ -1,4 +1,4 @@
-# Android 12 fix
+## Android 12 fix
 
 Tested on Google Pixel 5a. Got these lines from [here](https://github.com/InfoSecREDD/Termux-Helper-Script/blob/main/on-boot.sh).
 
@@ -13,7 +13,7 @@ ln -s /config/usb_gadget/g1/functions/mass_storage.0 /config/usb_gadget/g1/confi
 getprop sys.usb.controller > /config/usb_gadget/g1/UDC
 ```
 
-# nginx rewrite for okhttp
+## nginx rewrite for okhttp
 
 Use this snippet if you decided to self-host a repository with a website and you wanna access repo.json only by hostname via DriveDroid app since DriveDroid uses okhttp as an HTTP client. Place it in server section of your config.
 
