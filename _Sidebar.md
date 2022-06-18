@@ -1,0 +1,1 @@
+[🛠️ How to make a scraper](https://github.com/flameshikari/ddrg/wiki/How-to-make-a-scraper)
