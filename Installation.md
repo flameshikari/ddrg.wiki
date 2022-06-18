@@ -1,6 +1,6 @@
 ## Requirements
 
-`Python 3.6+` version with package `venv`. If `venv` is missing, try to search for `python-venv` via your system package manager and install it, else [search on Google](https://www.google.com/search?q=python+install+venv) how to install it in your system.
+`Python 3.6+` with package `venv`. If `venv` is missing, try to search for `python-venv` via your system package manager and install it, else [search on Google](https://www.google.com/search?q=python+install+venv) how to install it in your system.
 
 ## Virtual environment
 
