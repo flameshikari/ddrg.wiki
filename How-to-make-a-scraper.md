@@ -1,5 +1,3 @@
-## How to Make a Scraper
-
 Create a folder in **[distros](../tree/master/src/distros)** with next structure:
 
 ```
