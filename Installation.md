@@ -14,7 +14,7 @@ python -m venv env
 source env/bin/activate
 
 # install required packages
-python -m pip install -r requirements.txt
+pip install -r requirements.txt
 ```
 
 
