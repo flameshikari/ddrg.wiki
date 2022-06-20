@@ -88,12 +88,13 @@ Arch Linux scraper returns next values:
 ]
 ```
 
-A scraper includes `from public import *` in top which imports next stuff to the namespace:
+A scraper includes `from main import *  # noqa` in top which imports next stuff to the namespace:
 
 - **get**
 - **json**
+- **re**
 - **rq** (custom requests function with some tweaks)
-- **requests** (default requests)
+- **requests**
 
 **get** class contents:
 
