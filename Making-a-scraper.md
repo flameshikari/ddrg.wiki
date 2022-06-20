@@ -96,12 +96,9 @@ A scraper includes `from main import *  # noqa` in top which imports next stuff 
 - **requests**
 - **rq** (custom requests class with some tweaks)
 
-**get** class contents:
+Some examples of scrapers with explanations:
 
-- **get.arch(iso_url)** — returns the used processor architecture of **iso_url**
-- **get.size(iso_url)** — returns the file size of **iso_url** in bytes
-
-Arch Linux **[scraper.py](../raw/master/src/distros/arch/scraper.py)** example:
+#### **[Arch Linux](../raw/master/src/distros/arch/scraper.py)**
 
 ```python
 from main import *  # noqa
@@ -109,17 +106,18 @@ from main import *  # noqa
 
 def init():
 
-    values = []
-    exceptions = ['arch/', 'latest/']
-    regexp_version = re.compile(r'-(\d+.\d+(.\d+)?)')
-    url_base = 'https://mirror.yandex.ru/archlinux/iso/'
+    values = [] # init empty array
+    exceptions = ['arch/', 'latest/', 'archlinux-x86_64'] # exclude iso urls that contains these values
+    regexp_version = re.compile(r'-(\d+.\d+(.\d+)?)') # regexp for get version from iso url
+    url_base = 'https://mirror.yandex.ru/archlinux/iso/' # base url from where links will be parsed
 
     for iso_url in get.urls(url_base, exclude=exceptions,
-                                      recurse=True):
-        iso_arch = get.arch(iso_url)
-        iso_size = get.size(iso_url)
-        try: iso_version = re.search(regexp_version, iso_url).group(1)
-        except: continue
+                                      recurse=True): # recursive search for iso urls in base url
+        iso_arch = get.arch(iso_url) # detect architecture (you might enter string manually if there's
+                                     # a single iso url or multiple iso urls have the same arch
+        iso_size = get.size(iso_url) # get iso size in bytes
+        iso_version = re.search(regexp_version, iso_url).group(1) # search for regexp in iso url
+        
         values.append((iso_url, iso_arch, iso_size, iso_version))
 
     return values
