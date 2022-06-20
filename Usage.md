@@ -1,11 +1,19 @@
-```bash
-python ./src/main.py [-i dir] [-o dir] [-g]
+```
+python ./src/main.py -h
 ```
 
-`-i dir` where **dir** is a directory with distro scrapers (**[./src/distros](./src/distros)** is default).
+```
+usage: main.py [-h] [-c] [-d DISTROS] [-g] [-i INPUT] [-o OUTPUT] [-v]
 
-`-o dir` where **dir** is a directory where the built repo will be saved (**./build** is default).
-
-`-g` will generate a webpage to present the content of repo.json.
-
-`-h` option is available anyway.
+options:
+  -h, --help            show this help message and exit
+  -c, --color           enable color output
+  -d DISTROS, --distros DISTROS
+                        define specific distros to parse (example: arch,ubuntu,centos)
+  -g, --generate        generate a webpage to present the content of repo.json
+  -i INPUT, --input INPUT
+                        the dir with distros for parsing (default: ./src/distros)
+  -o OUTPUT, --output OUTPUT
+                        the dir for saving generated repo (default: ./repo)
+  -v, --verbose         show debug info
+```
