@@ -2,7 +2,7 @@ Create a folder in **[distros](../tree/master/src/distros)** with next structure
 
 ```
 distro_name
-├── info.toml
+├── info.json
 ├── logo.png
 └── scraper.py
 ```
@@ -13,18 +13,22 @@ Let's take a look for every file.
 
 ### `info.toml`
 
-**info.toml** contains a distro name and a link to the official website. Arch Linux **[info.toml](../tree/master/src/distros/arch/info.toml)** example:
+**info.json** contains a distro name and a link to the official website. Arch Linux **[info.json](../tree/master/src/distros/arch/info.json)** example:
 
-```toml
-name = "Arch Linux" # name of distro
-url  = "https://example.com" # official site
+```json
+{
+    "name": "Arch Linux",
+    "url": "https://archlinux.org"
+}
 ```
 
-If **info.toml** is missing or values ain't provided, fallback values will be used. Arch Linux fallback values will be next:
+Fallback values will be used if **info.json** is missing or values ain't provided. Arch Linux fallback values will be next:
 
-```toml
-name = "arch" # distro folder name as value, also used in url
-url  = "https://distrowatch.com/table.php?distribution=arch"
+```json
+{
+    "name": "arch",
+    "url": "https://distrowatch.com/table.php?distribution=arch"
+}
 ```
 
 ### `logo.png`
@@ -86,44 +90,36 @@ Arch Linux scraper returns next values:
 
 A scraper includes `from public import *` in top which imports next stuff to the namespace:
 
-- **bs** (short for **BeautifulSoup**)
+- **get**
 - **json**
-- **re**
-- **requests**
+- **rq** (custom requests function with some tweaks)
+- **requests** (default requests)
 
-Also it includes these functions:
+**get** class contents:
 
-- **get_afh_url(iso_url)** — returns a download link for the file from AndroidFileHost<br>
-**iso_url** must be like this: https://androidfilehost.com/?fid=8889791610682936459
-- **get_iso_arch(iso_url)** — returns the used processor architecture of **iso_url**
-- **get_iso_size(iso_url)** — returns the file size of **iso_url** in bytes
+- **get.arch(iso_url)** — returns the used processor architecture of **iso_url**
+- **get.size(iso_url)** — returns the file size of **iso_url** in bytes
 
 Arch Linux **[scraper.py](../raw/master/src/distros/arch/scraper.py)** example:
 
 ```python
-from public import *  # noqa
+from main import *  # noqa
 
 
 def init():
 
-    array = []
-    base_urls = [
-        "https://mirror.yandex.ru/archlinux/iso/latest",
-        "https://mirror.yandex.ru/archlinux/iso/archboot/latest"
-    ]
+    values = []
+    exceptions = ['arch/', 'latest/']
+    regexp_version = re.compile(r'-(\d+.\d+(.\d+)?)')
+    url_base = 'https://mirror.yandex.ru/archlinux/iso/'
 
-    for base_url in base_urls:
+    for iso_url in get.urls(url_base, exclude=exceptions,
+                                      recurse=True):
+        iso_arch = get.arch(iso_url)
+        iso_size = get.size(iso_url)
+        try: iso_version = re.search(regexp_version, iso_url).group(1)
+        except: continue
+        values.append((iso_url, iso_arch, iso_size, iso_version))
 
-        html = bs(requests.get(base_url).text, "html.parser")
-
-        for filename in html.find_all("a", {"href": re.compile("^.*\.iso$")}):
-
-            iso_url = f"{base_url}/{filename['href']}"
-            iso_arch = get_iso_arch(iso_url)
-            iso_size = get_iso_size(iso_url)
-            iso_version = re.search(r"-(\d+.\d+(.\d+)?)", iso_url).group(1)
-
-            array.append((iso_url, iso_arch, iso_size, iso_version))
-
-    return array
+    return values
 ```
