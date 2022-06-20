@@ -93,8 +93,8 @@ A scraper includes `from main import *  # noqa` in top which imports next stuff 
 - **get**
 - **json**
 - **re**
-- **rq** (custom requests function with some tweaks)
 - **requests**
+- **rq** (custom requests class with some tweaks)
 
 **get** class contents:
 
