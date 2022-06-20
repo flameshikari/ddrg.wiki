@@ -13,6 +13,8 @@ ln -s /config/usb_gadget/g1/functions/mass_storage.0 /config/usb_gadget/g1/confi
 getprop sys.usb.controller > /config/usb_gadget/g1/UDC
 ```
 
+**Notice**: I discovered that DriveDroid may not display the CD-ROM when you click on an .iso, but if you click somewhere in the .iso size area, it will start to display all the options. Here is [a video example](https://i.imgur.com/rUzeIEZ.mp4) of how the menu is displayed when you click on different areas.
+
 ## nginx rewrite for okhttp
 
 Use this snippet if you decided to self-host a repository with a website and you wanna access repo.json only by hostname via DriveDroid app since DriveDroid uses okhttp as an HTTP client. Place it in server section of your config.
