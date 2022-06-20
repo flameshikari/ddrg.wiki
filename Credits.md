@@ -1,2 +1,1 @@
-- [afh-dl](https://github.com/kade-robertson/afh-dl) by [kade-robertson](https://github.com/kade-robertson)
-- [Yandex.Disk direct links](https://getfile.dokpub.com/yandex) by [DokPub](https://dokpub.com)
+- [Yandex.Disk Direct Links](https://getfile.dokpub.com/yandex) by [DokPub](https://dokpub.com)
