@@ -1,6 +1,6 @@
 ## No hosting devices fix
 
-Tested on Google Pixel 5a (Android 12-13). Got these lines from [here](https://github.com/InfoSecREDD/Termux-Helper-Script/blob/main/on-boot.sh). You can get the script for Termux [here](https://github.com/flameshikari/ddrg/blob/dev/misc/fix_drivedroid.sh).
+Tested on Google Pixel 5a (Android 12-13). Got these lines from [here](https://github.com/InfoSecREDD/Termux-Helper-Script/blob/main/on-boot.sh). You can get the script for Termux [here](https://github.com/flameshikari/ddrg/blob/main/misc/fix_drivedroid.sh).
 
 Settings will be lost after restarting the phone. You can add the script to Termux Boot if you wish.
 
