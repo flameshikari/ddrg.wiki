@@ -1,6 +1,6 @@
-## Android 12 fix
+## No hosting devices fix
 
-Tested on Google Pixel 5a. Got these lines from [here](https://github.com/InfoSecREDD/Termux-Helper-Script/blob/main/on-boot.sh).
+Tested on Google Pixel 5a (Android 12-13). Got these lines from [here](https://github.com/InfoSecREDD/Termux-Helper-Script/blob/main/on-boot.sh).
 
 ```bash
 setprop sys.usb.config cdrom
@@ -12,6 +12,8 @@ echo $1 > /config/usb_gadget/g1/functions/mass_storage.0/lun.0/file
 ln -s /config/usb_gadget/g1/functions/mass_storage.0 /config/usb_gadget/g1/configs/b.1/f99
 getprop sys.usb.controller > /config/usb_gadget/g1/UDC
 ```
+
+Take the script for Termux [here](https://github.com/flameshikari/ddrg/blob/dev/misc/fix_drivedroid.sh).
 
 **Notice**: I discovered that DriveDroid may not display the CD-ROM when you click on an .iso, but if you click somewhere in the .iso size area, it will start to display all the options. Here is [a video example](https://i.imgur.com/rUzeIEZ.mp4) of how the menu is displayed when you click on different areas.
 
