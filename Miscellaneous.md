@@ -1,5 +1,7 @@
 ## No hosting devices fix
 
+Update 2023: you can try [this Magisk module](https://github.com/overzero-git/DriveDroid-fix-Magisk-module)
+
 Tested on Google Pixel 5a (Android 12-13). Got these lines from [here](https://github.com/InfoSecREDD/Termux-Helper-Script/blob/main/on-boot.sh). You can get the script for Termux [here](https://github.com/flameshikari/ddrg/blob/master/misc/fix_drivedroid.sh).
 
 Settings will be lost after restarting the phone. You can add the script to Termux Boot if you wish.
