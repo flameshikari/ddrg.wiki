@@ -2,4 +2,3 @@
 - [🤔 Usage](https://github.com/flameshikari/ddrg/wiki/Usage)
 - [⚙️ Making a scraper](https://github.com/flameshikari/ddrg/wiki/Making-a-scraper)
 - [📦 Miscellaneous](https://github.com/flameshikari/ddrg/wiki/Miscellaneous)
-- [🤝 Credits](https://github.com/flameshikari/ddrg/wiki/Credits)
