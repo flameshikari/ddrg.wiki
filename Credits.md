@@ -1,1 +1,0 @@
-- [Yandex.Disk Direct Links](https://getfile.dokpub.com/yandex) by [DokPub](https://dokpub.com)
