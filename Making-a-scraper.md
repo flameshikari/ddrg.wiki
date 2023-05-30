@@ -1,4 +1,4 @@
-Create a folder in **[distros](../tree/master/src/distros)** with next structure:
+Create a folder in **[distros](../tree/master/src/distros)** with the next structure:
 
 ```
 distro_name
@@ -11,7 +11,7 @@ If **distro_name** starts with underscore (e.g. **_disabled**), it will not be c
 
 Let's take a look for every file.
 
-### `info.toml`
+### `info.json`
 
 **info.json** contains a distro name and a link to the official website. Arch Linux **[info.json](../tree/master/src/distros/arch/info.json)** example:
 
