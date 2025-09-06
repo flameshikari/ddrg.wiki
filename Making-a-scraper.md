@@ -6,9 +6,7 @@ distro_name
 └── scraper.py
 ```
 
-If **distro_name** starts with underscore (e.g. **_disabled**), it will not be counted.
-
-Let's take a look for every file.
+If `distro_name` starts with the underscore (e.g. **_disabled**), it will be excluded from scraping.
 
 ### `logo.png`
 
@@ -18,19 +16,42 @@ Should be 128x128px with transparent background. Arch Linux **[logo.png](../raw/
   <img src="../raw/master/src/distros/arch/logo.png" alt="Arch Linux"/>
 </p><br>
 
-If **logo.png** is missing, the **[fallback logo](../raw/master/src/distros/drivedroid/logo.png)** will be used:
-
-<br><p align="center">
-  <img src="../raw/master/src/distros/drivedroid/logo.png" alt="DriveDroid Logo"/>
-</p><br>
-
 ### `scraper.py`
 
-A scraper can be written as you like, as long as it returns the desired values.
+A scraper can be written as you like, as long as it returns the desired values: the array of tuples (every tuple contains **iso_url**, **iso_arch**, **iso_size**, **iso_version** in order) and contains `info` variable with the name and the homepage url of the distro (see the example below).
 
-It must return an array of tuples (every tuple contains **iso_url**, **iso_arch**, **iso_size**, **iso_version** in order).
+`from helpers import * ` at the top of a scraper includes helpful functions and classes from `helpers.py`.
 
-Arch Linux scraper returns next values:
+For example, **[Arch Linux](../raw/master/src/distros/arch/scraper.py)** scraper looks like this:
+
+```python
+from helpers import *
+
+info = {
+    'name': 'Arch Linux',
+    'url': 'https://archlinux.org'
+}
+
+def init():
+
+    values = []
+    exceptions = ['arch/', 'latest/', 'archlinux-x86_64']
+    regexp_version = re.compile(r'-(\d+.\d+(.\d+)?)')
+    url_base = 'https://mirror.yandex.ru/archlinux/iso/'
+
+    for iso_url in get.urls(url_base, exclude=exceptions,
+                                      recursive=True):
+        iso_arch = get.arch(iso_url)
+        iso_size = get.size(iso_url)
+        iso_version = re.search(regexp_version, iso_url).group(1)
+        
+        values.append((iso_url, iso_arch, iso_size, iso_version))
+
+    return values
+
+```
+
+and returns approximately the following values:
 
 ```python
 [
@@ -65,39 +86,4 @@ Arch Linux scraper returns next values:
     '2020.07'
   )
 ]
-```
-
-A scraper includes `from main import *  # noqa` in top which imports next stuff to the namespace:
-
-- **get**
-- **json**
-- **re**
-- **requests**
-- **rq** (custom requests class with some tweaks)
-
-Some examples of scrapers with explanations:
-
-#### **[Arch Linux](../raw/master/src/distros/arch/scraper.py)**
-
-```python
-from main import *  # noqa
-
-
-def init():
-
-    values = [] # init empty array
-    exceptions = ['arch/', 'latest/', 'archlinux-x86_64'] # exclude iso urls that contains these values
-    regexp_version = re.compile(r'-(\d+.\d+(.\d+)?)') # regexp for get version from iso url
-    url_base = 'https://mirror.yandex.ru/archlinux/iso/' # base url from where links will be parsed
-
-    for iso_url in get.urls(url_base, exclude=exceptions,
-                                      recurse=True): # recursive search for iso urls in base url
-        iso_arch = get.arch(iso_url) # detect architecture (you might enter string manually if there's
-                                     # a single iso url or multiple iso urls have the same arch
-        iso_size = get.size(iso_url) # get iso size in bytes
-        iso_version = re.search(regexp_version, iso_url).group(1) # search for regexp in iso url
-        
-        values.append((iso_url, iso_arch, iso_size, iso_version))
-
-    return values
 ```
