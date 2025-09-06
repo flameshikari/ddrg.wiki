@@ -2,7 +2,6 @@ Create a folder in **[distros](../tree/master/src/distros)** with the next struc
 
 ```
 distro_name
-├── info.json
 ├── logo.png
 └── scraper.py
 ```
@@ -10,26 +9,6 @@ distro_name
 If **distro_name** starts with underscore (e.g. **_disabled**), it will not be counted.
 
 Let's take a look for every file.
-
-### `info.json`
-
-**info.json** contains a distro name and a link to the official website. Arch Linux **[info.json](../tree/master/src/distros/arch/info.json)** example:
-
-```json
-{
-    "name": "Arch Linux",
-    "url": "https://archlinux.org"
-}
-```
-
-Fallback values will be used if **info.json** is missing or values ain't provided. Arch Linux fallback values will be next:
-
-```json
-{
-    "name": "arch",
-    "url": "https://distrowatch.com/table.php?distribution=arch"
-}
-```
 
 ### `logo.png`
 
